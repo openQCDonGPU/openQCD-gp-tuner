@@ -1,0 +1,32 @@
+[project]
+name = "openqcd-gp-tuner"
+version = "1.0.0"
+description = "Gaussian-process hyperparameter tuner for fixed-geometry openQCD-on-GPU solver runs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+]
+
+[project.urls]
+Repository = "https://github.com/openQCDonGPU/openQCD-gp-tuner"
+Issues = "https://github.com/openQCDonGPU/openQCD-gp-tuner/issues"
+Documentation = "https://github.com/openQCDonGPU/openQCD-gp-tuner#readme"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7",
+]
+
+[project.scripts]
+openqcd-gp-tuner = "openqcd_gp_tuner.cli:main"
+openqcd-gp-tuner-slurm = "openqcd_gp_tuner.slurm_campaign:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

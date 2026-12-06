@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Default detector rules from the pinned Gitleaks binary; no project exceptions.
+title = "openQCD current-file secret checks"
+
+[extend]
+useDefault = true

@@ -1,0 +1,236 @@
+{
+  "fixed_context": {
+    "global_lattice": [192, 64, 64, 64],
+    "local_lattice": [96, 64, 32, 32],
+    "thread_local_lattice": [96, 64, 32, 32],
+    "mpi_process_grid": [2, 1, 2, 2],
+    "process_block_size": [1, 1, 2, 2],
+    "openmp_threads": 1,
+    "kappa0": 0.1372067,
+    "isw": 0,
+    "double_aw": true,
+    "csw": 1.8248654
+  },
+  "fixed_parameters": {
+    "deflation_subspace_generation.kappa": 0.1372067,
+    "deflation_subspace_generation.mu": "0.0",
+    "gcr.eoflg": 0,
+    "gcr.mu": "0.0",
+    "gcr.res": "1.0e-12"
+  },
+  "objective": {
+    "metric": "solve_time_sec",
+    "direction": "minimize",
+    "invalid_run_penalty": 10.0
+  },
+  "derived_features": [
+    {
+      "name": "sap.bs_volume",
+      "kind": "tuple_product_log",
+      "source": "sap.bs",
+      "bounds": [256, 65536]
+    },
+    {
+      "name": "sap.bs_max",
+      "kind": "tuple_max",
+      "source": "sap.bs",
+      "bounds": [4, 16]
+    },
+    {
+      "name": "deflation_subspace.bs_volume",
+      "kind": "tuple_product_log",
+      "source": "deflation_subspace.bs",
+      "bounds": [512, 65536]
+    },
+    {
+      "name": "deflation_subspace.bs_max",
+      "kind": "tuple_max",
+      "source": "deflation_subspace.bs",
+      "bounds": [4, 16]
+    }
+  ],
+  "acquisition_prior": {
+    "block_volume_penalties": [
+      {
+        "parameter": "sap.bs",
+        "reference_volume": 256,
+        "max_volume": 65536,
+        "weight": 0.2,
+        "power": 2.0
+      },
+      {
+        "parameter": "deflation_subspace.bs",
+        "reference_volume": 512,
+        "max_volume": 65536,
+        "weight": 0.2,
+        "power": 2.0
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "kind": "tuple_product_le",
+      "parameter": "sap.bs",
+      "max": 1024
+    },
+    {
+      "kind": "tuple_product_le",
+      "parameter": "deflation_subspace.bs",
+      "max": 1024
+    },
+    {
+      "kind": "scalar_tuple_product_le",
+      "scalar": "deflation_subspace.Ns",
+      "tuple": "deflation_subspace.bs",
+      "max": 40960
+    },
+    {
+      "kind": "openqcd_little_operator_entries_le",
+      "scalar": "deflation_subspace.Ns",
+      "tuple": "deflation_subspace.bs",
+      "estimated_bytes_per_entry": 512,
+      "max": 16000000
+    },
+    {
+      "kind": "le",
+      "left": "deflation_projection.nkv",
+      "right": "deflation_projection.nmx_gcr"
+    },
+    {
+      "kind": "le",
+      "left": "gcr.nkv",
+      "right": "gcr.nmx"
+    },
+    {
+      "kind": "openqcd_dflsapgcr_gpu_memory_gib_le",
+      "max_gib": 70.0,
+      "wsd_uses_ws_gpu": true,
+      "double_aw": true,
+      "persistent_wsd_fields": 3,
+      "workspace_margin_fields": 1,
+      "include_dfl_mode_spinors": true,
+      "include_ftensor": true
+    }
+  ],
+  "parameters": [
+    {
+      "name": "sap.bs",
+      "kind": "int_tuple",
+      "length": 4,
+      "bounds": [4, 16],
+      "step": 4,
+      "require_divides_local_lattice": true,
+      "baseline": [4, 4, 4, 4]
+    },
+    {
+      "name": "sap.isolv",
+      "kind": "categorical",
+      "choices": [0, 1],
+      "baseline": 1
+    },
+    {
+      "name": "sap.nmr",
+      "kind": "int",
+      "bounds": [2, 10],
+      "step": 1,
+      "baseline": 4
+    },
+    {
+      "name": "sap.ncy",
+      "kind": "int",
+      "bounds": [1, 8],
+      "step": 1,
+      "baseline": 5
+    },
+    {
+      "name": "deflation_subspace.bs",
+      "kind": "int_tuple",
+      "length": 4,
+      "bounds": [4, 16],
+      "step": 4,
+      "require_divides_local_lattice": true,
+      "baseline": [4, 4, 4, 8]
+    },
+    {
+      "name": "deflation_subspace.Ns",
+      "kind": "int",
+      "bounds": [16, 40],
+      "step": 2,
+      "baseline": 32
+    },
+    {
+      "name": "deflation_subspace_generation.ninv",
+      "kind": "int",
+      "bounds": [4, 24],
+      "step": 1,
+      "baseline": 10
+    },
+    {
+      "name": "deflation_subspace_generation.nmr",
+      "kind": "int",
+      "bounds": [2, 10],
+      "step": 1,
+      "baseline": 4
+    },
+    {
+      "name": "deflation_subspace_generation.ncy",
+      "kind": "int",
+      "bounds": [1, 8],
+      "step": 1,
+      "baseline": 5
+    },
+    {
+      "name": "deflation_projection.nkv",
+      "kind": "int",
+      "bounds": [8, 48],
+      "step": 4,
+      "baseline": 24
+    },
+    {
+      "name": "deflation_projection.nmx",
+      "kind": "int",
+      "bounds": [4, 64],
+      "step": 4,
+      "baseline": 16
+    },
+    {
+      "name": "deflation_projection.res",
+      "kind": "log_float",
+      "bounds": [0.0001, 0.05],
+      "baseline": 0.01
+    },
+    {
+      "name": "deflation_projection.nmx_gcr",
+      "kind": "int",
+      "bounds": [8, 64],
+      "step": 4,
+      "baseline": 24
+    },
+    {
+      "name": "deflation_projection.res_gcr",
+      "kind": "log_float",
+      "bounds": [0.001, 0.5],
+      "baseline": 0.1
+    },
+    {
+      "name": "gcr.nkv",
+      "kind": "int",
+      "bounds": [8, 64],
+      "step": 4,
+      "baseline": 24
+    },
+    {
+      "name": "gcr.nmx",
+      "kind": "int",
+      "bounds": [100, 600],
+      "step": 50,
+      "baseline": 300
+    },
+    {
+      "name": "gcr.istop",
+      "kind": "categorical",
+      "choices": [0, 1],
+      "baseline": 0
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "steps": 8,
+  "campaign_dir": "work/slurm_campaign",
+  "dependency": "afterok",
+  "slurm": {
+    "job_shell": "#!/bin/bash",
+    "directives": [
+      "#SBATCH --ntasks=8",
+      "#SBATCH --cpus-per-task=1",
+      "#SBATCH --output=mpi-out.%j",
+      "#SBATCH --error=mpi-err.%j"
+    ]
+  },
+  "tuner": {
+    "project_dir": "..",
+    "python": "python",
+    "pythonpath": "src",
+    "setup_commands": [],
+    "space": "examples/search_space.json",
+    "db": "work/observations.jsonl",
+    "input_template": "examples/input_template.in",
+    "global_template": "examples/global.h.template",
+    "dashboard": "work/dashboard.html",
+    "seed": 7,
+    "n_candidates": 2000,
+    "random_until": 5,
+    "xi": 0.01,
+    "invalid_penalty": 10.0,
+    "run_id_prefix": "slurm_step_{step_pad}_"
+  },
+  "environment": {
+    "variables": {},
+    "setup_commands": []
+  },
+  "openqcd": {
+    "work_dir": "../solver-workdir",
+    "executable": "check_dflsapgcr",
+    "input_target": "{executable}.in",
+    "global_h_target": "global.h",
+    "openqcd_log": "{executable}.log",
+    "compile_flags_command": "",
+    "pre_compile_commands": [],
+    "compile_command": "make",
+    "run_command": "srun ./{executable} -i ./{executable}.in",
+    "record_compile_failures": false,
+    "fail_on_compile_error": true,
+    "fail_on_run_error": false
+  }
+}

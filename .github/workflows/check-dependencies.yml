@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Dependency audit
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pip-audit:
+    name: Tuner runtime and test/CI audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out current source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Check out reviewed audit policy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: policy
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up recorded Python version
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12.14'
+
+      - name: Audit separate resolved environments
+        shell: bash
+        run: |
+          python -I -B policy/scripts/audit_dependencies.py \
+            --project source \
+            --output "$RUNNER_TEMP/tuner-dependency-audit.json"

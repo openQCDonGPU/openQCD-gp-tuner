@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Direct Python audit/test/CI tools; transitive versions are recorded per run.
+pip==26.2.1
+setuptools==84.1.0
+pip-audit==2.10.1
+pytest==9.1.1
+ruff==0.17.0
+mypy==2.4.0

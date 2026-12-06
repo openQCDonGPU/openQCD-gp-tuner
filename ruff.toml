@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Lint/format required for release approval; GitHub enforcement is separate.
+required-version = "==0.17.0"
+target-version = "py310"
+line-length = 88
+indent-width = 4
+preview = false
+fix = false
+unsafe-fixes = false
+src = ["src"]
+include = ["src/**/*.py", "tests/**/*.py", "scripts/**/*.py"]
+extend-exclude = ["work", "release"]
+respect-gitignore = true
+force-exclude = true
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I"]
+ignore = []
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = false
+docstring-code-format = false
+
+[lint.isort]
+# The standalone audit helper uses the Python 3.11+ standard library.
+extra-standard-library = ["tomllib"]
