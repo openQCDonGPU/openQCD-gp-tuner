@@ -4,6 +4,7 @@ A Gaussian-process optimizer for fixed-geometry openQCD GPU solver runs. It
 suggests solver parameters from measured runtimes, renders input files and
 presents the observations in a standalone dashboard.
 
+[Citation](#citation-and-credits) ·
 [Releases](https://github.com/openQCDonGPU/openQCD-gp-tuner/releases) ·
 [Issues](https://github.com/openQCDonGPU/openQCD-gp-tuner/issues) ·
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
@@ -366,9 +367,16 @@ Contact the maintainers directly for sensitive reports.
 
 ## Citation and credits
 
-For scientific work, cite the accompanying port paper and the software version
-used. Use the paper and version DOI identifiers supplied with the release, and
-record its tag or commit in reproducibility information.
+The accompanying port paper is
+
+> Rago, A., & Schaefer, S. (2026). *Porting openQCD to GPU architectures.*
+> arXiv:2612.26406. https://arxiv.org/abs/2612.26406
+>
+> Rago, A., & Schaefer, S. (2026). *openQCD GP Tuner (Version 1.0.0)*
+> [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24935866
+
+For scientific work, cite the paper above and the archived software
+version. Record the release tag or commit in reproducibility information.
 
 Software authors are Antonio Rago and Stefan Schaefer. See
 [CREDITS.md](CREDITS.md) and [CHANGELOG.md](CHANGELOG.md) for attribution and
